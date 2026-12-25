@@ -515,6 +515,59 @@ footer{
   CELEBRATING LIVES EVERYDAY
 
 </footer>
+<script>
+(function () {
+    const API_URL = "https://kulzzy-stats-api.donshangti2.workers.dev/public/stats";
 
+    const values = document.querySelectorAll(".card .value");
+    const status = document.querySelector(".status span:last-child");
+    const noticeTitle = document.querySelector(".notice strong");
+    const noticeText = document.querySelector(".notice p");
+
+    async function loadStatistics() {
+        try {
+            const response = await fetch(API_URL, {
+                method: "GET",
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Statistics connection failed");
+            }
+
+            const data = await response.json();
+
+            values[0].textContent = data.currentVisitors ?? 0;
+            values[1].textContent = data.allTimeVisitors ?? 0;
+            values[2].textContent = data.currentListeners ?? 0;
+            values[3].textContent = data.allTimeListeners ?? 0;
+            values[4].textContent = data.installations ?? 0;
+            values[5].textContent = "Not available";
+
+            if (noticeTitle) {
+                noticeTitle.textContent = "Live statistics connected";
+            }
+
+            if (noticeText) {
+                noticeText.textContent =
+                    "Statistics are updating automatically. Exact browser/PWA uninstall counts cannot be reliably detected.";
+            }
+
+            if (status) {
+                status.textContent = "Statistics API connected • Live updates active";
+            }
+
+        } catch (error) {
+            if (status) {
+                status.textContent = "Statistics connection unavailable. Retrying...";
+            }
+            console.error("Kulzzy statistics:", error);
+        }
+    }
+
+    loadStatistics();
+    setInterval(loadStatistics, 30000);
+})();
+</script>
 </body>
 </html>
