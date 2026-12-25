@@ -1,1 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07162d">
 
+<title>Kulzzy Data Statistics</title>
+
+<style>
+:root{
+  --navy:#07162d;
+  --panel:#102440;
+  --gold:#d8b45b;
+  --muted:#a9b7c9;
+  --line:#263d59;
+  --white:#f7f8fb;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(145deg,#061225,#0b1d35 55%,#101f34);
+  color:var(--white);
+  font:15px/1.5 Arial,sans-serif;
+  min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+  padding:25px clamp(18px,5vw,64px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.mark{
+  width:43px;
+  height:43px;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-weight:800;
+  font-size:20px;
+}
+
+.brand h1{
+  font-size:18px;
+  letter-spacing:1.4px;
+  margin:0;
+}
+
+.brand p{
+  margin:2px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.badge{
+  border:1px solid #49617d;
+  border-radius:30px;
+  padding:7px 12px;
+  color:#c5d2e2;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+/* MAIN */
+
+main{
+  max-width:1180px;
+  margin:0 auto;
+  padding:34px clamp(18px,5vw,48px) 60px;
+}
+
+.intro{
+  margin-bottom:27px;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.intro h2{
+  font-size:clamp(25px,4vw,34px);
+  margin:8px 0;
+}
+
+.intro p{
+  margin:0;
+  color:var(--muted);
+  max-width:680px;
+}
+
+/* STATISTICS CARDS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.card{
+  background:linear-gradient(
+    150deg,
+    rgba(19,43,70,.96),
+    rgba(12,31,53,.96)
+  );
+
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:21px;
+  min-height:145px;
+  box-shadow:0 12px 30px #0002;
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+
+.label{
+  color:#c5d1df;
+  font-size:13px;
+}
+
+.icon{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:#d8b45b18;
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:17px;
+}
+
+.value{
+  font-size:32px;
+  font-weight:700;
+  margin-top:18px;
+  letter-spacing:.5px;
+  color:#fff;
+}
+
+.sub{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* NOTICE */
+
+.notice{
+  margin-top:22px;
+  border:1px solid #8b7138;
+  background:#d8b45b0c;
+  border-radius:14px;
+  padding:17px 19px;
+  color:#e5d5ad;
+}
+
+.notice strong{
+  display:block;
+  color:var(--gold);
+  margin-bottom:4px;
+}
+
+.notice p{
+  margin:0;
+  font-size:13px;
+}
+
+/* SYSTEM STATUS */
+
+.section{
+  margin-top:34px;
+}
+
+.section h3{
+  font-size:16px;
+  margin:0 0 12px;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#0d2038;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 10px #d8b45b80;
+}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:18px;
+  text-align:center;
+  color:#8495aa;
+  font-size:11px;
+  letter-spacing:.4px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .card{
+    padding:16px;
+    min-height:135px;
+  }
+
+  .value{
+    font-size:28px;
+  }
+}
+
+@media(max-width:430px){
+
+  header{
+    align-items:flex-start;
+  }
+
+  .badge{
+    font-size:10px;
+    padding:6px 9px;
+  }
+
+  .grid{
+    gap:10px;
+  }
+
+  .card{
+    padding:13px;
+    min-height:128px;
+  }
+
+  .label{
+    font-size:12px;
+  }
+
+  .value{
+    font-size:25px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    <div class="mark">K</div>
+
+    <div>
+      <h1>KULZZY DATA STATISTICS</h1>
+      <p>Radio Network • Analytics Control</p>
+    </div>
+
+  </div>
+
+  <div class="badge">
+    ADMIN DASHBOARD
+  </div>
+
+</header>
+
+
+<main>
+
+  <div class="intro">
+
+    <div class="eyebrow">
+      NETWORK OVERVIEW
+    </div>
+
+    <h2>
+      Radio performance at a glance
+    </h2>
+
+    <p>
+      Track genuine audience activity and app adoption
+      across Kulzzy Radio.
+    </p>
+
+  </div>
+
+
+  <section class="grid" aria-label="Statistics">
+
+
+    <!-- CURRENT VISITORS -->
+
+    <article class="card">
+
+      <div class="card-top">
+
+        <span class="label">
+          Current visitors
+        </span>
+
+        <span class="icon">◉</span>
+
+      </div>
+
+      <div class="value">—</div>
+
+      <div class="sub">
+        Live activity • awaiting data connection
+      </div>
+
+    </article>
+
+
+    <!-- ALL TIME VISITORS -->
+
+    <article class="card">
+
+      <div class="card-top">
+
+        <span class="label">
+          All-time visitors
+        </span>
+
+        <span class="icon">◎</span>
+
+      </div>
+
+      <div class="value">—</div>
+
+      <div class="sub">
+        Unique visitor records
+      </div>
+
+    </article>
+
+
+    <!-- CURRENT LISTENERS -->
+
+    <article class="card">
+
+      <div class="card-top">
+
+        <span class="label">
+          Current listeners
+        </span>
+
+        <span class="icon">♫</span>
+
+      </div>
+
+      <div class="value">—</div>
+
+      <div class="sub">
+        Active listening sessions
+      </div>
+
+    </article>
+
+
+    <!-- ALL TIME LISTENERS -->
+
+    <article class="card">
+
+      <div class="card-top">
+
+        <span class="label">
+          All-time listeners
+        </span>
+
+        <span class="icon">♬</span>
+
+      </div>
+
+      <div class="value">—</div>
+
+      <div class="sub">
+        Recorded listening audience
+      </div>
+
+    </article>
+
+
+    <!-- INSTALLATIONS -->
+
+    <article class="card">
+
+      <div class="card-top">
+
+        <span class="label">
+          App installations
+        </span>
+
+        <span class="icon">↓</span>
+
+      </div>
+
+      <div class="value">—</div>
+
+      <div class="sub">
+        Confirmed install events
+      </div>
+
+    </article>
+
+
+    <!-- INACTIVE INSTALLATIONS -->
+
+    <article class="card">
+
+      <div class="card-top">
+
+        <span class="label">
+          Estimated inactive installs
+        </span>
+
+        <span class="icon">⌁</span>
+
+      </div>
+
+      <div class="value">—</div>
+
+      <div class="sub">
+        Estimate only • not confirmed uninstalls
+      </div>
+
+    </article>
+
+
+  </section>
+
+
+  <!-- DATABASE NOTICE -->
+
+  <div class="notice">
+
+    <strong>
+      Statistics connection not yet activated
+    </strong>
+
+    <p>
+      No sample figures are displayed. These values
+      will populate only after the secure data collector
+      and administrator access have been connected
+      and tested.
+    </p>
+
+  </div>
+
+
+  <!-- SYSTEM STATUS -->
+
+  <section class="section">
+
+    <h3>
+      System connection
+    </h3>
+
+    <div class="status">
+
+      <span class="dot"></span>
+
+      <span>
+        Dashboard interface created • secure Firebase
+        connection pending
+      </span>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  CELEBRATING LIVES EVERYDAY
+
+</footer>
+
+</body>
+</html>
